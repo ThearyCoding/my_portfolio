@@ -16,4 +16,4 @@ dev_dependencies:
   lints: ^6.1.0
 
 jaspr:
-  mode: client
+  mode: static

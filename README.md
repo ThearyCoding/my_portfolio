@@ -2,7 +2,7 @@
 
 My personal portfolio website: a single-page site showing who I am, what I build, my tech stack and selected projects.
 
-Built with [Jaspr](https://jaspr.site), a Dart web framework, running in client-side mode with plain CSS (no Flutter embedding, about 1 MB total build).
+Built with [Jaspr](https://jaspr.site), a Dart web framework, in static mode (the full page is pre-rendered to HTML at build time for SEO) with plain CSS (no Flutter embedding, about 1 MB total build).
 
 ## Sections
 
@@ -73,14 +73,15 @@ npx -y firebase-tools@latest deploy --only hosting
 
 ```
 lib/
-  main.client.dart      # entrypoint
+  main.server.dart      # build-time entrypoint: <head> metadata, SEO, Open Graph, JSON-LD
+  main.client.dart      # browser entrypoint: hydrates @client components (the nav menu)
   app.dart              # page layout: nav, sections, footer
   sections/             # one file per section (hero, about, services, ...)
   widgets/
     icons.dart          # inline SVG icons
     project_card.dart   # project card
 web/
-  index.html            # HTML shell, fonts, scroll-reveal script
+  robots.txt, sitemap.xml
   styles.css            # all styles
   images/               # project logos
 ```

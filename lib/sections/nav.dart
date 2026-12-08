@@ -3,6 +3,7 @@ import 'package:jaspr/jaspr.dart';
 
 import '../widgets/icons.dart';
 
+@client
 class NavSection extends StatefulComponent {
   const NavSection({super.key});
 

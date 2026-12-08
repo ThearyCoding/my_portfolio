@@ -6,6 +6,8 @@
 
 import 'package:jaspr/client.dart';
 
+import 'package:my_portfolio/sections/nav.dart' deferred as _nav;
+
 /// Default [ClientOptions] for use with your Jaspr project.
 ///
 /// Use this to initialize Jaspr **before** calling [runApp].
@@ -22,4 +24,8 @@ import 'package:jaspr/client.dart';
 ///   runApp(...);
 /// }
 /// ```
-ClientOptions get defaultClientOptions => ClientOptions();
+ClientOptions get defaultClientOptions => ClientOptions(
+  clients: {
+    'nav': ClientLoader((p) => _nav.NavSection(), loader: _nav.loadLibrary),
+  },
+);

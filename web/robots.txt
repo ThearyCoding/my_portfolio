@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chorn-theary-portfolio.web.app/sitemap.xml

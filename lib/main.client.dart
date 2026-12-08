@@ -1,14 +1,16 @@
-/// The entrypoint for the **client** app.
+/// The entrypoint for the **client** environment.
 ///
-/// This file is compiled to javascript and executed on the client when loading the page.
+/// Runs in the browser after the pre-rendered page loads and hydrates only the
+/// components annotated with @client (currently the navigation menu).
 library;
 
 // Client-specific Jaspr import.
 import 'package:jaspr/client.dart';
-// Imports the [App] component.
-import 'app.dart';
+
+// This file is generated automatically by Jaspr, do not remove or edit.
+import 'main.client.options.dart';
 
 void main() {
-  // Attaches the [App] component to the <body> of the page.
-  runApp(App());
+  Jaspr.initializeApp(options: defaultClientOptions);
+  runApp(const ClientApp());
 }
