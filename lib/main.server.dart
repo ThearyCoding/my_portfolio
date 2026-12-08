@@ -17,7 +17,7 @@ import 'main.server.options.dart';
 
 /// Public URL of the deployed site. Update this (and web/robots.txt,
 /// web/sitemap.xml) if you move to a custom domain.
-const siteUrl = 'https://chorn-theary-portfolio.web.app/';
+const siteUrl = 'https://chorntheary.web.app/';
 
 const _title = 'Chorn Theary · Full Stack Developer';
 const _description =

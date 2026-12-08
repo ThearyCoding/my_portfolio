@@ -60,7 +60,7 @@ The static site is written to `build/jaspr/`.
 
 ## Deploying
 
-The site is hosted on Firebase Hosting: **https://chorn-theary-portfolio.web.app**
+The site is hosted on Firebase Hosting: **https://chorntheary.web.app**
 
 ```bash
 npx -y firebase-tools@latest login     # first time only

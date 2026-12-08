@@ -1,18 +1,53 @@
 {
-  "hosting": {
-    "public": "build/jaspr",
-    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
-    "predeploy": ["fvm dart pub global run jaspr_cli:jaspr build"],
-    "cleanUrls": true,
-    "headers": [
-      {
-        "source": "**/*.@(js|css)",
-        "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }]
-      },
-      {
-        "source": "**/*.@(png|jpg|jpeg|svg|ico)",
-        "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
-      }
-    ]
-  }
+  "hosting": [
+    {
+      "site": "chorntheary",
+      "public": "build/jaspr",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "predeploy": [
+        "fvm dart pub global run jaspr_cli:jaspr build"
+      ],
+      "cleanUrls": true,
+      "headers": [
+        {
+          "source": "**/*.@(js|css)",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=3600"
+            }
+          ]
+        },
+        {
+          "source": "**/*.@(png|jpg|jpeg|svg|ico)",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=604800"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "site": "chorn-theary-portfolio",
+      "public": "hosting-redirect",
+      "redirects": [
+        {
+          "source": "/",
+          "destination": "https://chorntheary.web.app/",
+          "type": 301
+        },
+        {
+          "source": "/:path*",
+          "destination": "https://chorntheary.web.app/:path",
+          "type": 301
+        }
+      ]
+    }
+  ]
 }
